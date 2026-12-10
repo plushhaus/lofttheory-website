@@ -25,7 +25,9 @@
                      open-box-no-box = customer opened, never used, original box discarded /
                      open-box = generic open-box (legacy — prefer the with-box / no-box variants) /
                      showroom = floor sample / like-new = lightly used / return = customer return)
-     price        — current asking price, number (no $ sign, no commas)
+     price        — current asking price, number (no $ sign, no commas).
+                    The site always displays prices as whole dollars — $420,
+                    never $420.00. Cents in the number are rounded off.
      retailPrice  — original retail price (for the strikethrough), number
      dimensions   — short string, e.g. "84\"W × 38\"D × 33\"H"
                     Use "Measurements available on request" if you don't have them yet.
@@ -39,6 +41,15 @@
                     A product never gets removed from products.js — flipping available to false
                     just relocates it. This preserves SEO, old links, and the sold archive.
      soldDate     — ISO date string "YYYY-MM-DD" for sold items (optional, sorts the Sold page)
+     incoming     — optional boolean. true lists the piece before pickup so a
+                    buyer can reserve it. Omit the field, or set false, for
+                    in-stock pieces — that is the default, so existing listings
+                    are unchanged. Keep available: true while it is incoming
+                    (it still shows on the shop). available: false still means sold.
+     readyDate    — optional "YYYY-MM-DD" on an incoming listing. When set, the
+                    card and detail page show "Ready for pickup around Dec 18".
+                    Change the date by editing this one value. Omit it when you
+                    don't have a pickup estimate yet.
 
    ========================================================================= */
 
