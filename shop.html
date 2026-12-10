@@ -417,7 +417,6 @@
         <h4>Connect</h4>
         <ul>
           <li><a href="https://instagram.com/lofttheory.oc" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#">TikTok</a></li>
           <li><a href="mailto:hello@lofttheoryoc.com">Email us</a></li>
         </ul>
       </div>
@@ -430,6 +429,7 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="photo-utils.js"></script>
 <script src="brand-logos.js"></script>
 <script src="chat-widget.js" defer></script>
 <script src="popup.js" defer></script>
@@ -460,13 +460,12 @@
   }
 
   function cardHTML(p) {
-    var coverPhoto = (p.photos && p.photos[0]) || '';
-    var photoSrc = coverPhoto ? 'photos/' + escapeHtml(coverPhoto) : '';
+    var photoSrc = window.coverPhotoSrc(p);
     var conditionLabel = CONDITION_LABEL[p.condition] || p.condition;
     var conditionClass = p.condition;
 
     var imgMarkup = photoSrc
-      ? '<img src="' + photoSrc + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.parentNode.querySelector(\'.placeholder\').style.display=\'flex\'; this.style.display=\'none\';">'
+      ? '<img src="' + escapeHtml(photoSrc) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
       : '';
 
     var detailUrl = 'product.html?id=' + escapeHtml(p.id);

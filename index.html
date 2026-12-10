@@ -230,36 +230,21 @@
   }
   .trust-brands {
     display: flex;
-    gap: clamp(12px, 3vw, 36px);
+    gap: clamp(18px, 3.2vw, 44px);
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
   }
-  /* Every logo lives in a fixed-size box so they render as visually
-     equal regardless of the logo file's natural aspect ratio. */
-  .trust-brands a, .trust-brands span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 140px;
-    height: 52px;
+  .trust-brands a {
     font-family: 'Fraunces', serif;
-    font-size: 17px;
+    font-weight: 500;
+    font-size: clamp(17px, 1.8vw, 22px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     color: var(--taupe);
-    transition: opacity 0.2s, color 0.2s;
+    transition: color 0.2s;
   }
   .trust-brands a:hover { color: var(--ink); }
-  .trust-brands img {
-    max-height: 38px;
-    max-width: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    opacity: 0.78;
-    filter: grayscale(0.4);
-    transition: opacity 0.2s, filter 0.2s;
-  }
-  .trust-brands a:hover img { opacity: 1; filter: grayscale(0); }
   .trust-disclaimer {
     text-align: center;
     margin-top: 18px;
@@ -338,7 +323,7 @@
     .featured-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (min-width: 1100px) {
-    .featured-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .featured-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   }
   .product {
     display: flex;
@@ -1168,30 +1153,14 @@
   <div class="container">
     <span class="trust-label">Stocked from brands like</span>
     <div class="trust-brands">
-      <a href="https://albanypark.com" target="_blank" rel="noopener">
-        <img src="logos/albanypark.svg" alt="Albany Park" onerror="this.outerHTML='Albany Park'">
-      </a>
-      <a href="https://lovesac.com" target="_blank" rel="noopener">
-        <img src="logos/lovesac-seeklogo.png" alt="Lovesac" onerror="this.outerHTML='Lovesac'">
-      </a>
-      <a href="https://westelm.com" target="_blank" rel="noopener">
-        <img src="logos/westlelm.svg" alt="West Elm" onerror="this.outerHTML='West Elm'">
-      </a>
-      <a href="https://castlery.com" target="_blank" rel="noopener">
-        <img src="logos/castlery.svg" alt="Castlery" onerror="this.outerHTML='Castlery'">
-      </a>
-      <a href="https://luluandgeorgia.com" target="_blank" rel="noopener">
-        <img src="logos/lulu%20and%20georgia.svg" alt="Lulu &amp; Georgia" onerror="this.outerHTML='Lulu &amp; Georgia'">
-      </a>
-      <a href="https://article.com" target="_blank" rel="noopener">
-        <img src="logos/article.svg" alt="Article" onerror="this.outerHTML='Article'">
-      </a>
-      <a href="https://polyandbark.com" target="_blank" rel="noopener">
-        <img src="logos/polyandbark.svg" alt="Poly &amp; Bark" onerror="this.outerHTML='Poly &amp; Bark'">
-      </a>
-      <a href="https://roveconcepts.com" target="_blank" rel="noopener">
-        <img src="logos/roveconcepts.svg" alt="Rove Concepts" onerror="this.outerHTML='Rove Concepts'">
-      </a>
+      <a href="https://albanypark.com" target="_blank" rel="noopener">Albany Park</a>
+      <a href="https://lovesac.com" target="_blank" rel="noopener">Lovesac</a>
+      <a href="https://westelm.com" target="_blank" rel="noopener">West Elm</a>
+      <a href="https://castlery.com" target="_blank" rel="noopener">Castlery</a>
+      <a href="https://luluandgeorgia.com" target="_blank" rel="noopener">Lulu &amp; Georgia</a>
+      <a href="https://article.com" target="_blank" rel="noopener">Article</a>
+      <a href="https://polyandbark.com" target="_blank" rel="noopener">Poly &amp; Bark</a>
+      <a href="https://roveconcepts.com" target="_blank" rel="noopener">Rove Concepts</a>
     </div>
     <p class="trust-disclaimer">LoftTheory.OC is an independent reseller and is not affiliated with, endorsed by, or sponsored by the brands listed above. All product names, logos, and brands are property of their respective owners.</p>
   </div>
@@ -1375,7 +1344,7 @@
           <path d="M9 22V12h6v10"/>
         </svg>
         <h3>Take it home today</h3>
-        <p>No four-week lead times. If you love it on the floor, it's yours that afternoon. We help you load it and we deliver locally for a flat fee.</p>
+        <p>No four-week lead times. If you love it on the floor, it's yours that afternoon. We help you load it, and delivery is available for an additional fee, quoted by zip code.</p>
       </div>
 
     </div>
@@ -1547,6 +1516,7 @@
 </section>
 
 <script src="products.js"></script>
+<script src="photo-utils.js"></script>
 <script src="brand-logos.js"></script>
 <script src="chat-widget.js" defer></script>
 <script src="popup.js" defer></script>
@@ -1571,12 +1541,11 @@
       });
     }
     function cardHTML(p) {
-      var coverPhoto = (p.photos && p.photos[0]) || '';
-      var photoSrc = coverPhoto ? 'photos/' + escapeHtml(coverPhoto) : '';
+      var photoSrc = window.coverPhotoSrc(p);
       var conditionLabel = CONDITION_LABEL[p.condition] || p.condition;
       var detailUrl = 'product.html?id=' + escapeHtml(p.id);
       var imgMarkup = photoSrc
-        ? '<img src="' + photoSrc + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.parentNode.querySelector(\'.placeholder\').style.display=\'flex\'; this.style.display=\'none\';">'
+        ? '<img src="' + escapeHtml(photoSrc) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
         : '';
       return [
         '<article class="product">',
@@ -1607,7 +1576,7 @@
       ].join('');
     }
     if (grid && window.PRODUCTS) {
-      var featured = window.PRODUCTS.filter(function(p) { return p.featured && p.available !== false; }).slice(0, 4);
+      var featured = window.PRODUCTS.filter(function(p) { return p.featured && p.available !== false; }).slice(0, 3);
       grid.innerHTML = featured.map(cardHTML).join('');
     }
 
@@ -1637,7 +1606,7 @@
           Do you deliver?
           <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </summary>
-        <p class="faq-a">Yes — local delivery within a 30-mile radius for a flat fee, usually next-day. Outside that, we can arrange a regional carrier at cost. You're also welcome to pick up directly from the warehouse.</p>
+        <p class="faq-a">Yes — delivery is available for an additional fee, quoted by zip code. You're also welcome to pick up directly from the warehouse.</p>
       </details>
 
       <details class="faq-item">
@@ -1726,7 +1695,6 @@
         <h4>Connect</h4>
         <ul>
           <li><a href="https://instagram.com/lofttheory.oc" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#">TikTok</a></li>
           <li><a href="mailto:hello@lofttheoryoc.com">Email us</a></li>
         </ul>
       </div>

@@ -127,7 +127,7 @@
   .gallery-main img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
   .gallery-main .placeholder {
     position: absolute;
@@ -459,7 +459,6 @@
         <h4>Connect</h4>
         <ul>
           <li><a href="https://instagram.com/lofttheory.oc" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#">TikTok</a></li>
           <li><a href="mailto:hello@lofttheoryoc.com">Email us</a></li>
         </ul>
       </div>
@@ -472,6 +471,7 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="photo-utils.js"></script>
 <script src="brand-logos.js"></script>
 <script src="chat-widget.js" defer></script>
 <script src="popup.js" defer></script>
@@ -536,11 +536,10 @@
   }
 
   function relatedCardHTML(p) {
-    var coverPhoto = (p.photos && p.photos[0]) || '';
-    var photoSrc = coverPhoto ? 'photos/' + escapeHtml(coverPhoto) : '';
+    var photoSrc = window.coverPhotoSrc(p);
     var conditionLabel = CONDITION_LABEL[p.condition] || p.condition;
     var imgMarkup = photoSrc
-      ? '<img src="' + photoSrc + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.parentNode.querySelector(\'.placeholder\').style.display=\'flex\'; this.style.display=\'none\';">'
+      ? '<img src="' + escapeHtml(photoSrc) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
       : '';
     return [
       '<a class="product-card" href="product.html?id=' + escapeHtml(p.id) + '">',
@@ -557,23 +556,22 @@
   }
 
   function detailHTML(product) {
-    var photos = (product.photos && product.photos.length) ? product.photos : [''];
+    var photos = window.galleryPhotoSrcs(product);
     var conditionLabel = CONDITION_LABEL[product.condition] || product.condition;
     var conditionBlurb = CONDITION_BLURB[product.condition] || '';
     var savings = product.retailPrice ? Math.round((1 - product.price / product.retailPrice) * 100) : 0;
 
-    var coverPhoto = photos[0] || '';
-    var coverSrc = coverPhoto ? 'photos/' + escapeHtml(coverPhoto) : '';
+    var coverSrc = photos[0] ? escapeHtml(photos[0]) : '';
     var mainImgMarkup = coverSrc
-      ? '<img id="main-img" src="' + coverSrc + '" alt="' + escapeHtml(product.name) + '" onerror="this.parentNode.querySelector(\'.placeholder\').style.display=\'flex\'; this.style.display=\'none\';">'
+      ? '<img id="main-img" src="' + coverSrc + '" alt="' + escapeHtml(product.name) + '" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
       : '';
 
     var thumbsHTML = '';
     if (photos.length > 1) {
-      thumbsHTML = '<div class="gallery-thumbs">' + photos.map(function(photo, i) {
-        var src = photo ? 'photos/' + escapeHtml(photo) : '';
-        return '<button class="thumb" data-photo="' + escapeHtml(src) + '" aria-current="' + (i === 0 ? 'true' : 'false') + '">' +
-                 (src ? '<img src="' + src + '" alt="View ' + (i+1) + '" onerror="this.style.opacity=0.3;">' : '') +
+      thumbsHTML = '<div class="gallery-thumbs">' + photos.map(function(src, i) {
+        var safe = escapeHtml(src);
+        return '<button class="thumb" data-photo="' + safe + '" aria-current="' + (i === 0 ? 'true' : 'false') + '">' +
+                 '<img src="' + safe + '" alt="View ' + (i+1) + '" onerror="this.style.opacity=0.3;">' +
                '</button>';
       }).join('') + '</div>';
     }
