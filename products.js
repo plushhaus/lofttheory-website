@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-06-30 from MJ Flips · Website tab (63 listings — 19 live, 44 sold)
+   Last sync: 2026-12-09 from MJ Flips · Website tab (69 listings — 6 live, 63 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -513,8 +513,9 @@ window.PRODUCTS = [
       "burrow-nomad-leather-sofa-and-chair/06.jpg",
       "burrow-nomad-leather-sofa-and-chair/07.jpg"
     ],
-    featured: true,
-    available: true
+    featured: false,
+    available: false,
+    soldDate: "2026-07-13"
   },
 
   {
@@ -638,8 +639,9 @@ window.PRODUCTS = [
       "castlery-dean-armchair/06.jpg",
       "castlery-dean-armchair/07.jpg"
     ],
-    featured: true,
-    available: true
+    featured: false,
+    available: false,
+    soldDate: "2026-07-06"
   },
 
   {
@@ -1042,8 +1044,9 @@ window.PRODUCTS = [
       "albany-park-kova-box-oyster-white-5pc/08.jpg",
       "albany-park-kova-box-oyster-white-5pc/09.jpg"
     ],
-    featured: true,
-    available: true
+    featured: false,
+    available: false,
+    soldDate: "2026-06-20"
   },
 
   {
@@ -1068,7 +1071,8 @@ window.PRODUCTS = [
       "albany-park-kova-bone-performance-4pc/07.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-12"
   },
 
   {
@@ -1093,7 +1097,8 @@ window.PRODUCTS = [
       "albany-park-kova-pillow-oyster-white-4pc/07.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-08"
   },
 
   {
@@ -1172,7 +1177,8 @@ window.PRODUCTS = [
       "albany-park-kova-pillow-almond-velvet-4pc/06.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-06-15"
   },
 
   {
@@ -1249,7 +1255,7 @@ window.PRODUCTS = [
       "castlery-casa-dining-table-w-bench-86/10.png"
     ],
     featured: false,
-    available: true
+    available: false
   },
 
   {
@@ -1275,7 +1281,8 @@ window.PRODUCTS = [
       "castlery-sloane-5-drawer-dresser/08.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-06-28"
   },
 
   {
@@ -1348,7 +1355,8 @@ window.PRODUCTS = [
       "albany-park-6pc-ushape-sand-basketweave/06.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-09"
   },
 
   {
@@ -1372,7 +1380,8 @@ window.PRODUCTS = [
       "burrow-prospect-3-drawer-dresser/06.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-07"
   },
 
   {
@@ -1395,7 +1404,8 @@ window.PRODUCTS = [
       "burrow-prospect-5-drawer-dresser/05.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-18"
   },
 
   {
@@ -1420,7 +1430,8 @@ window.PRODUCTS = [
       "article-abisko-quartz-white/07.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-08"
   },
 
   {
@@ -1469,7 +1480,8 @@ window.PRODUCTS = [
       "article-leif-two-drawer-nightstands/06.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-06-27"
   },
 
   {
@@ -1486,7 +1498,8 @@ window.PRODUCTS = [
     retailerUrl: "https://www.article.com/product/28886/lenia-twin-daybed-white-oak",
     photos: [],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-06"
   },
 
   {
@@ -1509,7 +1522,8 @@ window.PRODUCTS = [
       "article-sede-leather-dining-chairs/05.png"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-08-23"
   },
 
   {
@@ -1530,7 +1544,7 @@ window.PRODUCTS = [
       "burrow-prospect-6-drawer-dresser/03.png"
     ],
     featured: false,
-    available: true
+    available: false
   },
 
   {
@@ -1557,7 +1571,8 @@ window.PRODUCTS = [
       "castlery-dawson-queen-storage-bed/09.png"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-05"
   },
 
   {
@@ -1581,7 +1596,8 @@ window.PRODUCTS = [
       "article-judith-low-media-unit-79/06.png"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-07-02"
   },
 
   {
@@ -1604,7 +1620,153 @@ window.PRODUCTS = [
       "article-cigar-leather-reversible-sectional/05.png"
     ],
     featured: false,
+    available: false,
+    soldDate: "2026-07-01"
+  },
+
+  /* ----- AVAILABLE (synced 2026-12-09) ----- */
+
+  {
+    id: "joybird-holt-modular-wedge-corner-sectional-lava-rock",
+    name: "Joybird Holt Modular Wedge Corner Sectional - Crave Lava Rock",
+    brand: "Joybird",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Crave Lava Rock",
+    price: 1850,
+    retailPrice: 6295,
+    dimensions: "133\"W x 133\"D x 34\"H",
+    description: "Big, cozy statement sectional in moody Crave Lava Rock fabric with deep seats, wide armrests, pillowed backs and a wood base - seats 4+ comfortably. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://joybird.com/corner-sectionals/holt-modular-wedge-corner-sectional/",
+    photos: [
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/01.jpg",
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/02.jpg",
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/03.jpg",
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/04.jpg",
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/05.jpg",
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/06.jpg"
+    ],
+    featured: true,
+    available: true
+  },
+
+  {
+    id: "joybird-lewis-83-sofa-royale-peacock",
+    name: "Joybird Lewis 83\" Sofa - Royale Peacock",
+    brand: "Joybird",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Royale Peacock",
+    price: 1000,
+    retailPrice: 2753,
+    dimensions: "83\"W x 42\"D x 32\"H",
+    description: "One of Joybird's best-selling sofas in rich peacock-teal velvet: ultra-deep seats, low shelter arms, pillowed backs and solid wood legs. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://joybird.com/sofas/lewis-sofa/",
+    photos: [
+      "photos/joybird-lewis-83-sofa-royale-peacock/01.jpg",
+      "photos/joybird-lewis-83-sofa-royale-peacock/02.jpg",
+      "photos/joybird-lewis-83-sofa-royale-peacock/03.jpg",
+      "photos/joybird-lewis-83-sofa-royale-peacock/04.jpg",
+      "photos/joybird-lewis-83-sofa-royale-peacock/05.jpg",
+      "photos/joybird-lewis-83-sofa-royale-peacock/06.jpg"
+    ],
+    featured: true,
+    available: true
+  },
+
+  {
+    id: "article-ceni-88-corner-sectional-buckler-ivory",
+    name: "Article Ceni 88\" Corner Sectional - Buckler Ivory",
+    brand: "Article",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Buckler Ivory",
+    price: 1079,
+    retailPrice: 1799,
+    dimensions: "88\"W x 88\"D x 31\"H",
+    description: "Article's Ceni corner sectional in soft Buckler Ivory with plush seat and back cushions, sleek track arms and a solid wood base with slanted legs. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/25710/ceni-88-corner-sectional-buckler-ivory",
+    photos: [
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/01.jpg",
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/02.jpg",
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/03.jpg",
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/04.jpg",
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/05.jpg",
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/06.jpg"
+    ],
+    featured: true,
+    available: true
+  },
+
+  {
+    id: "article-nora-77-sofa-hestia-caramel",
+    name: "Article Nora 77\" Sofa - Hestia Caramel",
+    brand: "Article",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Hestia Caramel",
+    price: 719,
+    retailPrice: 1199,
+    dimensions: "77\"W x 38.5\"D x 34.5\"H",
+    description: "A cozier, rounded take on Scandinavian style in warm Hestia Caramel, with plush loose cushions and a stain-repellent performance fabric. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/28876/nora-77-sofa-hestia-caramel",
+    photos: [
+      "photos/article-nora-77-sofa-hestia-caramel/01.jpg",
+      "photos/article-nora-77-sofa-hestia-caramel/02.jpg",
+      "photos/article-nora-77-sofa-hestia-caramel/03.jpg",
+      "photos/article-nora-77-sofa-hestia-caramel/04.jpg",
+      "photos/article-nora-77-sofa-hestia-caramel/05.jpg",
+      "photos/article-nora-77-sofa-hestia-caramel/06.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "article-baarlo-46-coffee-table-oak",
+    name: "Article Baarlo 46\" Coffee Table - Oak",
+    brand: "Article",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Oak",
+    price: 419,
+    retailPrice: 699,
+    dimensions: "46\"W x 25\"D x 14.75\"H",
+    description: "Organically shaped oval oak top on contrasting cylindrical legs - calm, Japandi-style warmth for any living room. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/24149/baarlo-46-coffee-table-oak",
+    photos: [
+      "photos/article-baarlo-46-coffee-table-oak/01.jpg",
+      "photos/article-baarlo-46-coffee-table-oak/02.jpg",
+      "photos/article-baarlo-46-coffee-table-oak/03.jpg",
+      "photos/article-baarlo-46-coffee-table-oak/04.jpg",
+      "photos/article-baarlo-46-coffee-table-oak/05.jpg",
+      "photos/article-baarlo-46-coffee-table-oak/06.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "sundays-haven-counter-stools-stained-walnut-set-of-2",
+    name: "Sundays Haven Counter Stools (Set of 2) - Stained Walnut",
+    brand: "Sundays",
+    category: "dining",
+    condition: "open-box-no-box",
+    color: "Stained Walnut",
+    price: 804,
+    retailPrice: 1340,
+    dimensions: "Each stool: 21\"W x 20.5\"D x 34.4\"H (seat depth 15.75\")",
+    description: "Pair of Japanese/Danish-inspired counter stools with a solid ash frame in walnut stain, visible joinery and a contoured seat and backrest. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.sundays-company.com/products/haven-counter-stool-stained-walnut",
+    photos: [
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/01.jpg",
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/02.jpg",
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/03.jpg",
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/04.jpg",
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/05.jpg",
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/06.jpg"
+    ],
+    featured: false,
     available: true
   }
-
 ];
