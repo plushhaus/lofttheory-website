@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-09 from MJ Flips · Website tab (69 listings — 6 live, 63 sold)
+   Last sync: 2026-12-10 from MJ Flips · Website tab (70 listings — 7 live, 63 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -1791,5 +1791,28 @@ window.PRODUCTS = [
     ],
     featured: false,
     available: true
+  },
+
+  {
+    id: "castlery-seb-nightstand",
+    name: "Castlery Seb 2-Drawer Nightstands (Pair)",
+    brand: "Castlery",
+    category: "bedroom",
+    condition: "open-box-no-box",
+    color: "",
+    price: 420,
+    retailPrice: 718,
+    dimensions: "22\"W x 17.7\"D x 21.6\"H (each)",
+    description: "A matching pair of Castlery Seb 2-drawer nightstands in warm acacia wood, with rounded corners, splayed legs and sleek black metal pulls. Brand new, open box, at a big discount off the pair's retail price. Incoming - ready for pickup around Sat, Dec 12; reserve yours with a $50 refundable deposit via DM or text.",
+    retailerUrl: "https://www.castlery.com/us/products/seb-nightstand",
+    photos: [
+      "photos/castlery-seb-nightstand/01.jpg",
+      "photos/castlery-seb-nightstand/02.jpg",
+      "photos/castlery-seb-nightstand/03.jpg"
+    ],
+    featured: false,
+    available: true,
+    incoming: true,
+    readyDate: "2026-12-12"
   }
 ];
