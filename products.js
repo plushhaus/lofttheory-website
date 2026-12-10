@@ -375,7 +375,7 @@ window.PRODUCTS = [
 
   {
     id: "albany-park-6Pc-Fog",
-    name: "Albany Park Kova Pillow Cushion U-Shape (6Pc)",
+    name: "Albany Park Kova Pillow Cushion U-Shape (6Pc, Fog Performance Brushed Canvas)",
     brand: "Albany Park",
     category: "living-room",
     condition: "open-box-no-box",
@@ -1329,7 +1329,7 @@ window.PRODUCTS = [
 
   {
     id: "albany-park-6pc-ushape-sand-basketweave",
-    name: "Albany Park Kova Pillow Cushion U-Shape (6Pc)",
+    name: "Albany Park Kova Pillow Cushion U-Shape (6Pc, Sand Basketweave)",
     brand: "Albany Park",
     category: "living-room",
     condition: "open-box-no-box",
@@ -1347,7 +1347,7 @@ window.PRODUCTS = [
       "albany-park-6pc-ushape-sand-basketweave/05.jpg",
       "albany-park-6pc-ushape-sand-basketweave/06.jpg"
     ],
-    featured: true,
+    featured: false,
     available: true
   },
 
@@ -1473,7 +1473,7 @@ window.PRODUCTS = [
   },
 
   {
-    id: "article-leinia-twin-daybed-white-oak",
+    id: "article-lenia-twin-daybed-white-oak",
     name: "Article Lenia Twin Daybed",
     brand: "Article",
     category: "bedroom",
