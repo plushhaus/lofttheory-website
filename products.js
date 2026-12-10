@@ -1644,7 +1644,9 @@ window.PRODUCTS = [
       "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/03.jpg",
       "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/04.jpg",
       "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/05.jpg",
-      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/06.jpg"
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/06.jpg",
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/07.jpg",
+      "photos/joybird-holt-modular-wedge-corner-sectional-lava-rock/08.jpg"
     ],
     featured: true,
     available: true
@@ -1668,7 +1670,9 @@ window.PRODUCTS = [
       "photos/joybird-lewis-83-sofa-royale-peacock/03.jpg",
       "photos/joybird-lewis-83-sofa-royale-peacock/04.jpg",
       "photos/joybird-lewis-83-sofa-royale-peacock/05.jpg",
-      "photos/joybird-lewis-83-sofa-royale-peacock/06.jpg"
+      "photos/joybird-lewis-83-sofa-royale-peacock/06.jpg",
+      "photos/joybird-lewis-83-sofa-royale-peacock/07.jpg",
+      "photos/joybird-lewis-83-sofa-royale-peacock/08.jpg"
     ],
     featured: true,
     available: true
@@ -1692,7 +1696,9 @@ window.PRODUCTS = [
       "photos/article-ceni-88-corner-sectional-buckler-ivory/03.jpg",
       "photos/article-ceni-88-corner-sectional-buckler-ivory/04.jpg",
       "photos/article-ceni-88-corner-sectional-buckler-ivory/05.jpg",
-      "photos/article-ceni-88-corner-sectional-buckler-ivory/06.jpg"
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/06.jpg",
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/07.jpg",
+      "photos/article-ceni-88-corner-sectional-buckler-ivory/08.jpg"
     ],
     featured: true,
     available: true
@@ -1716,7 +1722,9 @@ window.PRODUCTS = [
       "photos/article-nora-77-sofa-hestia-caramel/03.jpg",
       "photos/article-nora-77-sofa-hestia-caramel/04.jpg",
       "photos/article-nora-77-sofa-hestia-caramel/05.jpg",
-      "photos/article-nora-77-sofa-hestia-caramel/06.jpg"
+      "photos/article-nora-77-sofa-hestia-caramel/06.jpg",
+      "photos/article-nora-77-sofa-hestia-caramel/07.jpg",
+      "photos/article-nora-77-sofa-hestia-caramel/08.jpg"
     ],
     featured: false,
     available: true
@@ -1740,7 +1748,9 @@ window.PRODUCTS = [
       "photos/article-baarlo-46-coffee-table-oak/03.jpg",
       "photos/article-baarlo-46-coffee-table-oak/04.jpg",
       "photos/article-baarlo-46-coffee-table-oak/05.jpg",
-      "photos/article-baarlo-46-coffee-table-oak/06.jpg"
+      "photos/article-baarlo-46-coffee-table-oak/06.jpg",
+      "photos/article-baarlo-46-coffee-table-oak/07.jpg",
+      "photos/article-baarlo-46-coffee-table-oak/08.jpg"
     ],
     featured: false,
     available: true
@@ -1764,7 +1774,9 @@ window.PRODUCTS = [
       "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/03.jpg",
       "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/04.jpg",
       "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/05.jpg",
-      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/06.jpg"
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/06.jpg",
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/07.jpg",
+      "photos/sundays-haven-counter-stools-stained-walnut-set-of-2/08.jpg"
     ],
     featured: false,
     available: true
