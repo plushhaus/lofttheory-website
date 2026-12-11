@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-09 from MJ Flips · Website tab (69 listings — 6 live, 63 sold)
+   Last sync: 2026-12-10 from Lounge Theory (New) P&L 2026 (78 listings — 15 live, 63 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -25,7 +25,9 @@
                      open-box-no-box = customer opened, never used, original box discarded /
                      open-box = generic open-box (legacy — prefer the with-box / no-box variants) /
                      showroom = floor sample / like-new = lightly used / return = customer return)
-     price        — current asking price, number (no $ sign, no commas)
+     price        — current asking price, number (no $ sign, no commas).
+                    The site always displays prices as whole dollars — $420,
+                    never $420.00. Cents in the number are rounded off.
      retailPrice  — original retail price (for the strikethrough), number
      dimensions   — short string, e.g. "84\"W × 38\"D × 33\"H"
                     Use "Measurements available on request" if you don't have them yet.
@@ -39,6 +41,20 @@
                     A product never gets removed from products.js — flipping available to false
                     just relocates it. This preserves SEO, old links, and the sold archive.
      soldDate     — ISO date string "YYYY-MM-DD" for sold items (optional, sorts the Sold page)
+     incoming     — optional boolean. true lists the piece before pickup so a
+                    buyer can reserve it. Omit the field, or set false, for
+                    in-stock pieces — that is the default, so existing listings
+                    are unchanged. Keep available: true while it is incoming
+                    (it still shows on the shop). available: false still means sold.
+     readyDate    — optional "YYYY-MM-DD" on an incoming listing. When set, the
+                    card and detail page show "Ready for pickup around Dec 18".
+                    Change the date by editing this one value. Omit it when you
+                    don't have a pickup estimate yet.
+     photoCredit  — optional map of a photo filename to a short caption,
+                    e.g. { "03.jpg": "Manufacturer photo" }. The product
+                    page shows that caption on the matching gallery image
+                    and in the lightbox. Omit the field when the photos
+                    are ours; listings without it stay unchanged.
 
    ========================================================================= */
 
@@ -1685,7 +1701,7 @@ window.PRODUCTS = [
     category: "living-room",
     condition: "open-box-no-box",
     color: "Buckler Ivory",
-    price: 1079,
+    price: 1000,
     retailPrice: 1799,
     dimensions: "88\"W x 88\"D x 31\"H",
     description: "Article's Ceni corner sectional in soft Buckler Ivory with plush seat and back cushions, sleek track arms and a solid wood base with slanted legs. Brand new, open box, at a big discount off retail.",
@@ -1700,7 +1716,7 @@ window.PRODUCTS = [
       "photos/article-ceni-88-corner-sectional-buckler-ivory/07.jpg",
       "photos/article-ceni-88-corner-sectional-buckler-ivory/08.jpg"
     ],
-    featured: true,
+    featured: false,
     available: true
   },
 
@@ -1711,7 +1727,7 @@ window.PRODUCTS = [
     category: "living-room",
     condition: "open-box-no-box",
     color: "Hestia Caramel",
-    price: 719,
+    price: 720,
     retailPrice: 1199,
     dimensions: "77\"W x 38.5\"D x 34.5\"H",
     description: "A cozier, rounded take on Scandinavian style in warm Hestia Caramel, with plush loose cushions and a stain-repellent performance fabric. Brand new, open box, at a big discount off retail.",
@@ -1737,7 +1753,7 @@ window.PRODUCTS = [
     category: "living-room",
     condition: "open-box-no-box",
     color: "Oak",
-    price: 419,
+    price: 375,
     retailPrice: 699,
     dimensions: "46\"W x 25\"D x 14.75\"H",
     description: "Organically shaped oval oak top on contrasting cylindrical legs - calm, Japandi-style warmth for any living room. Brand new, open box, at a big discount off retail.",
@@ -1763,7 +1779,7 @@ window.PRODUCTS = [
     category: "dining",
     condition: "open-box-no-box",
     color: "Stained Walnut",
-    price: 804,
+    price: 500,
     retailPrice: 1340,
     dimensions: "Each stool: 21\"W x 20.5\"D x 34.4\"H (seat depth 15.75\")",
     description: "Pair of Japanese/Danish-inspired counter stools with a solid ash frame in walnut stain, visible joinery and a contoured seat and backrest. Brand new, open box, at a big discount off retail.",
@@ -1780,5 +1796,244 @@ window.PRODUCTS = [
     ],
     featured: false,
     available: true
+  },
+
+  {
+    id: "castlery-seb-nightstand",
+    name: "Castlery Seb 2-Drawer Nightstands (Pair)",
+    brand: "Castlery",
+    category: "bedroom",
+    condition: "open-box-no-box",
+    color: "Acacia",
+    price: 420,
+    retailPrice: 718,
+    dimensions: "22\"W x 17.7\"D x 21.6\"H (each)",
+    description: "A matching pair of Castlery Seb 2-drawer nightstands in warm acacia wood, with rounded corners, splayed legs and sleek black metal pulls. Brand new, open box, at a big discount off the pair's retail price. Manufacturer photos shown; real photos of our pair coming soon.",
+    retailerUrl: "https://www.castlery.com/us/products/seb-nightstand",
+    photos: [
+      "photos/castlery-seb-nightstand/01.jpg",
+      "photos/castlery-seb-nightstand/02.jpg",
+      "photos/castlery-seb-nightstand/03.jpg"
+    ],
+    featured: false,
+    available: true,
+    photoCredit: {
+      "01.jpg": "Manufacturer photo",
+      "02.jpg": "Manufacturer photo",
+      "03.jpg": "Manufacturer photo"
+    }
+  },
+
+  {
+    id: "castlery-jonathan-u-shape-chaise-sectional-warm-taupe",
+    name: "Castlery Jonathan Leather U-Shape Chaise Sectional (5pc) - Warm Taupe",
+    brand: "Castlery",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Warm Taupe",
+    price: 3800,
+    retailPrice: 6995,
+    dimensions: "148\"W x 118.9\"D x 27.6\"H overall (5 pieces: left arm, 2 armless, corner, right chaise)",
+    description: "Castlery Jonathan U-shape chaise sectional in Warm Taupe top-grain leather: five modular pieces (left arm, two armless, corner and right-facing chaise) on a low-profile frame. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.castlery.com/us/products/jonathan-leather-u-shape-chaise-sectional-couch",
+    photos: [
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/01.jpg",
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/02.jpg",
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/03.jpg",
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/04.jpg",
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/05.jpg",
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/06.jpg",
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/07.jpg",
+      "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/08.jpg"
+    ],
+    featured: true,
+    available: true
+  },
+
+  {
+    id: "article-sven-88-tufted-sofa-bed-stone-gray",
+    name: "Article Sven 88\" Tufted Sofa Bed - Stone Gray",
+    brand: "Article",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Stone Gray",
+    price: 950,
+    retailPrice: 1599,
+    dimensions: "88\"W x 38.5\"D x 34.5\"H (bed sleeping area 78.5\"W x 62\"D)",
+    description: "Article's Sven tufted sofa in Stone Gray with a pull-out bed, tufted seat, bolster pillows and clean track arms. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/24688/sven-88-tufted-sofa-bed-stone-gray",
+    photos: [
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/01.jpg",
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/02.jpg",
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/03.jpg",
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/04.jpg",
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/05.jpg",
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/06.jpg",
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/07.jpg",
+      "photos/article-sven-88-tufted-sofa-bed-stone-gray/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "article-olsen-40-lounge-chair-ratine-vine-green",
+    name: "Article Olsen 40\" Lounge Chair - Ratine Vine Green",
+    brand: "Article",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Ratine Vine Green",
+    price: 350,
+    retailPrice: 699,
+    dimensions: "40\"W x 36.5\"D x 32\"H (seat height 19.5\")",
+    description: "Article's Olsen lounge chair in Ratine Vine Green: an oversized, deep seat with plush loose back cushions on slim black metal legs. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/29533/olsen-40-lounge-chair-ratine-vine-green",
+    photos: [
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/01.jpg",
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/02.jpg",
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/03.jpg",
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/04.jpg",
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/05.jpg",
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/06.jpg",
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/07.jpg",
+      "photos/article-olsen-40-lounge-chair-ratine-vine-green/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "castlery-seb-59-dining-table",
+    name: "Castlery Seb 59\" Dining Table",
+    brand: "Castlery",
+    category: "dining",
+    condition: "open-box-no-box",
+    color: "Acacia, muted honey tone",
+    price: 450,
+    retailPrice: 699,
+    dimensions: "59\"W x 31.4\"D x 29.5\"H",
+    description: "Castlery Seb dining table in solid acacia with a muted honey tone, wire-brushed finish and tapered legs; seats 4. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.castlery.com/us/products/seb-dining-table",
+    photos: [
+      "photos/castlery-seb-59-dining-table/01.jpg",
+      "photos/castlery-seb-59-dining-table/02.jpg",
+      "photos/castlery-seb-59-dining-table/03.jpg",
+      "photos/castlery-seb-59-dining-table/04.jpg",
+      "photos/castlery-seb-59-dining-table/05.jpg",
+      "photos/castlery-seb-59-dining-table/06.jpg",
+      "photos/castlery-seb-59-dining-table/07.jpg",
+      "photos/castlery-seb-59-dining-table/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "castlery-marlow-boucle-6pc-modular-white-quartz",
+    name: "Castlery Marlow Performance Boucle Modular Set (6pc: 4 Wedges + 2 Armless) - White Quartz",
+    brand: "Castlery",
+    category: "living-room",
+    condition: "open-box-with-box",
+    color: "White Quartz Boucle / White Wash",
+    price: 2250,
+    retailPrice: 5794,
+    dimensions: "Each wedge: 49.2\"W x 39.4\"D x 29.9\"H (x4); each armless: 34.6\"W x 38.6\"D x 29.9\"H (x2)",
+    description: "The full 6-piece Castlery Marlow set in White Quartz performance boucle with channel-tufted backs and White Wash bases: 4 wedges and 2 armless pieces to arrange as a wide curve, U or rounded sectional. Sold together as one set at a big discount off retail.",
+    retailerUrl: "https://www.castlery.com/us/products/marlow-performance-boucle-wedge-sofa?material=performance_white_quartz_boucle_new&leg_color=white_wash",
+    photos: [
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/01.jpg",
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/02.jpg",
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/03.jpg",
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/04.jpg",
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/05.jpg",
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/06.jpg",
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/07.jpg",
+      "photos/castlery-marlow-boucle-6pc-modular-white-quartz/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "article-heidi-extendable-round-dining-table-walnut",
+    name: "Article Heidi 48\"-67.75\" Extendable Round Dining Table - Walnut",
+    brand: "Article",
+    category: "dining",
+    condition: "open-box-with-box",
+    color: "Walnut",
+    price: 400,
+    retailPrice: 699,
+    dimensions: "48\"W (extends to 67.75\"W) x 48\"D x 30\"H",
+    description: "Article's Heidi round dining table in walnut that extends from 48\" to 67.75\" with a leaf, on solid tapered legs. Still in its original box. Manufacturer photos shown.",
+    retailerUrl: "https://www.article.com/product/25776/heidi-48-67-75-extendable-round-dining-table-walnut",
+    photos: [
+      "photos/article-heidi-extendable-round-dining-table-walnut/01.jpg",
+      "photos/article-heidi-extendable-round-dining-table-walnut/02.jpg",
+      "photos/article-heidi-extendable-round-dining-table-walnut/03.jpg",
+      "photos/article-heidi-extendable-round-dining-table-walnut/04.jpg",
+      "photos/article-heidi-extendable-round-dining-table-walnut/05.jpg"
+    ],
+    featured: false,
+    available: true,
+    photoCredit: {
+      "01.jpg": "Manufacturer photo",
+      "02.jpg": "Manufacturer photo",
+      "03.jpg": "Manufacturer photo",
+      "04.jpg": "Manufacturer photo",
+      "05.jpg": "Manufacturer photo"
+    }
+  },
+
+  {
+    id: "article-torme-48-console-white-oak",
+    name: "Article Torme 48\" Console - White Oak",
+    brand: "Article",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "White Oak",
+    price: 389,
+    retailPrice: 649,
+    dimensions: "48\"W x 14\"D x 30\"H",
+    description: "Article's Torme console in white oak with soft curves, a slim top and an open lower shelf, sized for an entryway or behind a sofa. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/torme-48-console-white-oak",
+    photos: [
+      "photos/article-torme-48-console-white-oak/01.jpg",
+      "photos/article-torme-48-console-white-oak/02.jpg",
+      "photos/article-torme-48-console-white-oak/03.jpg",
+      "photos/article-torme-48-console-white-oak/04.jpg",
+      "photos/article-torme-48-console-white-oak/05.jpg",
+      "photos/article-torme-48-console-white-oak/06.jpg",
+      "photos/article-torme-48-console-white-oak/07.jpg",
+      "photos/article-torme-48-console-white-oak/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "article-isla-25-travertine-nesting-side-tables-natural-oak",
+    name: "Article Isla 25\" Travertine Nesting Side Tables - Natural Oak",
+    brand: "Article",
+    category: "living-room",
+    condition: "open-box-no-box",
+    color: "Natural Oak",
+    price: 300,
+    retailPrice: 649,
+    dimensions: "Large: 24.75\"W x 15.75\"D x 18.25\"H; small: 17.75\"W x 13\"D x 15.75\"H",
+    description: "Article's Isla nesting side tables: two natural oak bases with real travertine tops that tuck together or split apart. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/31302/isla-25-travertine-nesting-side-tables-natural-oak",
+    photos: [
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/01.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/02.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/03.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/04.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/05.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/06.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/07.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/08.jpg"
+    ],
+    featured: false,
+    available: true
   }
+
 ];

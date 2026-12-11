@@ -141,10 +141,20 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .gallery-tag {
+  .badge-stack {
     position: absolute;
     top: 16px;
     left: 16px;
+    right: 16px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .gallery-tag {
+    position: static;
     background: var(--terracotta);
     color: var(--cream);
     font-size: 11px;
@@ -153,7 +163,8 @@
     padding: 6px 12px;
     border-radius: 2px;
     font-weight: 500;
-    z-index: 1;
+    line-height: 1.35;
+    max-width: 100%;
   }
   .gallery-tag.return { background: var(--taupe); }
   .gallery-tag.overstock { background: var(--ink); }
@@ -161,6 +172,7 @@
   .gallery-tag.open-box,
   .gallery-tag.open-box-with-box,
   .gallery-tag.open-box-no-box { background: var(--ink); }
+  .gallery-tag.incoming { background: var(--terracotta); }
   .gallery-thumbs {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
@@ -179,6 +191,73 @@
   .thumb img { width: 100%; height: 100%; object-fit: cover; }
   .thumb:hover { opacity: 1; }
   .thumb[aria-current="true"] { border-color: var(--ink); opacity: 1; }
+  .photo-credit {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 2;
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 2px;
+    background: rgba(250, 247, 242, 0.9);
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  .photo-credit[hidden] { display: none; }
+  .gallery-main.can-zoom { cursor: zoom-in; }
+  .photo-lightbox[hidden] { display: none !important; }
+  .photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .photo-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(42, 38, 34, 0.72);
+    cursor: pointer;
+  }
+  .photo-lightbox-panel {
+    position: relative;
+    z-index: 1;
+    max-width: min(960px, 100%);
+    max-height: calc(100vh - 48px);
+    background: var(--cream-deep);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .photo-lightbox-panel img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(960px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .photo-lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(250, 247, 242, 0.92);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .photo-lightbox-close:hover { background: var(--cream); }
 
   /* Info */
   .detail-info { padding-top: 8px; }
@@ -314,7 +393,35 @@
     padding-top: 2px;
   }
   .spec-value { color: var(--ink); font-family: 'Fraunces', serif; font-size: 16px; }
+  .incoming-lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .status-pill {
+    display: inline-block;
+    background: var(--terracotta);
+    color: var(--cream);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .ready-note {
+    margin: 0 0 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
   .info-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .info-ctas .btn { white-space: normal; text-align: center; line-height: 1.35; }
+  .info-fineprint.reserve-note { display: block; margin: 0 0 14px; }
+  .reserve-note a { color: var(--terracotta); border-bottom: 1px solid currentColor; }
   .info-fineprint {
     font-size: 13px;
     color: var(--ink-soft);
@@ -363,10 +470,20 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .product-card .product-tag {
+  .product-card .badge-stack {
     position: absolute;
     top: 12px;
     left: 12px;
+    right: 12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .product-card .product-tag {
+    position: static;
     background: var(--terracotta);
     color: var(--cream);
     font-size: 10px;
@@ -375,6 +492,8 @@
     padding: 4px 10px;
     border-radius: 2px;
     font-weight: 500;
+    line-height: 1.35;
+    max-width: 100%;
   }
   .product-card .product-tag.return { background: var(--taupe); }
   .product-card .product-tag.overstock { background: var(--ink); }
@@ -382,6 +501,11 @@
   .product-card .product-tag.open-box,
   .product-card .product-tag.open-box-with-box,
   .product-card .product-tag.open-box-no-box { background: var(--ink); }
+  .product-card .product-tag.incoming { background: var(--terracotta); }
+  .product-card .meta-condition,
+  .product-card .meta-ready { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; }
+  .product-card .meta-condition { color: var(--ink); }
+  .product-card .meta-ready { color: var(--ink); font-weight: 500; }
   .product-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
   .product-card .meta { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; }
   .product-card .price { font-family: 'Fraunces', serif; font-size: 18px; }
@@ -473,19 +597,11 @@
 <script src="products.js"></script>
 <script src="photo-utils.js"></script>
 <script src="brand-logos.js"></script>
+<script src="listing-ui.js"></script>
 <script src="chat-widget.js" defer></script>
 <script src="popup.js" defer></script>
 <script>
 (function() {
-  var CONDITION_LABEL = {
-    'overstock': 'Overstock',
-    'open-box': 'Open box',
-    'open-box-with-box': 'New · w/ original box',
-    'open-box-no-box': 'New · no box',
-    'showroom': 'Showroom sample',
-    'like-new': 'Like new',
-    'return': 'Customer return'
-  };
   var CONDITION_BLURB = {
     'overstock': 'Sealed in original packaging. Never owned, never assembled. Listed at the best discount because it cost the brand more to store than to let go.',
     'open-box': 'Brand new — unboxed and assembled by the original buyer, but never actually used (usually a fit issue or change of mind). Functionally identical to a new unit, full hardware included, original packaging available where noted.',
@@ -502,7 +618,6 @@
     'outdoor': 'Outdoor'
   };
 
-  function fmtPrice(n) { return '$' + n.toLocaleString('en-US'); }
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function(c) {
       return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
@@ -510,6 +625,14 @@
   }
   function getParam(name) {
     return new URLSearchParams(window.location.search).get(name);
+  }
+
+  function photoCreditText(product, src) {
+    var credits = product && product.photoCredit;
+    if (!credits || typeof credits !== 'object') return '';
+    var name = String(src || '').split('/').pop();
+    var text = credits[name];
+    return typeof text === 'string' ? text.trim() : '';
   }
 
   function notFoundHTML() {
@@ -537,34 +660,55 @@
 
   function relatedCardHTML(p) {
     var photoSrc = window.coverPhotoSrc(p);
-    var conditionLabel = CONDITION_LABEL[p.condition] || p.condition;
+    var conditionLabel = window.conditionLabel(p.condition);
     var imgMarkup = photoSrc
       ? '<img src="' + escapeHtml(photoSrc) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
+      : '';
+    var conditionLine = conditionLabel
+      ? '<p class="meta-condition">Condition · ' + escapeHtml(conditionLabel) + '</p>'
       : '';
     return [
       '<a class="product-card" href="product.html?id=' + escapeHtml(p.id) + '">',
         '<div class="product-art">',
-          '<span class="product-tag ' + escapeHtml(p.condition) + '">' + escapeHtml(conditionLabel) + '</span>',
+          window.listingBadgesHTML(p),
           imgMarkup,
           '<div class="placeholder" style="display:' + (photoSrc ? 'none' : 'flex') + ';">Photo coming soon</div>',
         '</div>',
         '<h3>' + escapeHtml(p.name) + '</h3>',
         '<p class="product-meta-row">' + brandMarkup(p.brand) + '</p>',
-        '<p class="price">' + fmtPrice(p.price) + (p.retailPrice ? '<span class="was">' + fmtPrice(p.retailPrice) + '</span>' : '') + '</p>',
+        conditionLine,
+        window.readyPickupHTML(p, 'meta-ready'),
+        '<p class="price">' + window.fmtPrice(p.price) + (p.retailPrice ? '<span class="was">' + window.fmtPrice(p.retailPrice) + '</span>' : '') + '</p>',
       '</a>'
     ].join('');
   }
 
   function detailHTML(product) {
     var photos = window.galleryPhotoSrcs(product);
-    var conditionLabel = CONDITION_LABEL[product.condition] || product.condition;
+    var conditionLabel = window.conditionLabel(product.condition);
     var conditionBlurb = CONDITION_BLURB[product.condition] || '';
     var savings = product.retailPrice ? Math.round((1 - product.price / product.retailPrice) * 100) : 0;
+    var incoming = window.isIncoming(product);
 
     var coverSrc = photos[0] ? escapeHtml(photos[0]) : '';
+    var hasCredits = !!(product.photoCredit && typeof product.photoCredit === 'object');
+    var coverCredit = hasCredits && photos[0] ? photoCreditText(product, photos[0]) : '';
     var mainImgMarkup = coverSrc
       ? '<img id="main-img" src="' + coverSrc + '" alt="' + escapeHtml(product.name) + '" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
       : '';
+    var creditMarkup = hasCredits
+      ? '<p class="photo-credit" id="photo-credit"' + (coverCredit ? '' : ' hidden') + '>' + escapeHtml(coverCredit) + '</p>'
+      : '';
+    var lightboxHTML = hasCredits ? [
+      '<div class="photo-lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo">',
+        '<button type="button" class="photo-lightbox-backdrop" aria-label="Close photo"></button>',
+        '<div class="photo-lightbox-panel">',
+          '<button type="button" class="photo-lightbox-close" aria-label="Close">&times;</button>',
+          '<img id="lightbox-img" alt="' + escapeHtml(product.name) + '" src="' + coverSrc + '">',
+          '<p class="photo-credit" id="lightbox-credit"' + (coverCredit ? '' : ' hidden') + '>' + escapeHtml(coverCredit) + '</p>',
+        '</div>',
+      '</div>'
+    ].join('') : '';
 
     var thumbsHTML = '';
     if (photos.length > 1) {
@@ -580,9 +724,23 @@
       ? '<p class="info-fineprint" style="color: var(--terracotta-deep); margin-bottom: 24px;"><strong>Sold.</strong> This one\'s gone. <a href="shop.html" style="border-bottom:1px solid currentColor;">See what else is on the floor →</a></p>'
       : '';
 
+    var incomingLead = incoming
+      ? '<div class="incoming-lead"><span class="status-pill">Incoming – reserve now</span></div>'
+      : '';
+
     var ctaButton = product.available === false
       ? '<a href="shop.html?cat=' + escapeHtml(product.category) + '" class="btn btn-primary">See similar pieces</a>'
-      : '<a href="index.html#book" class="btn btn-primary">Book a viewing</a>';
+      : (incoming
+          ? '<a href="' + escapeHtml(window.reserveSmsHref(product.name)) + '" class="btn btn-primary">' + escapeHtml(window.RESERVE.cta) + '</a>'
+          : '<a href="index.html#book" class="btn btn-primary">Book a viewing</a>');
+
+    var secondaryButton = incoming
+      ? '<a href="' + escapeHtml(window.RESERVE.instagram) + '" class="btn btn-secondary" target="_blank" rel="noopener">DM ' + escapeHtml(window.RESERVE.handle) + '</a>'
+      : '<a href="mailto:hello@lofttheoryoc.com?subject=Question about ' + encodeURIComponent(product.name) + '" class="btn btn-secondary">Ask a question</a>';
+
+    var reserveFineprint = incoming
+      ? '<p class="info-fineprint reserve-note">Text <a href="' + escapeHtml(window.reserveSmsHref(product.name)) + '">' + window.RESERVE.phone + '</a> or DM <a href="' + escapeHtml(window.RESERVE.instagram) + '" target="_blank" rel="noopener">' + escapeHtml(window.RESERVE.handle) + '</a> on Instagram.</p>'
+      : '';
 
     return [
       '<div class="container">',
@@ -601,22 +759,25 @@
         '<div class="container">',
           '<div class="detail-grid">',
             '<div class="gallery">',
-              '<div class="gallery-main">',
-                '<span class="gallery-tag ' + escapeHtml(product.condition) + '">' + escapeHtml(conditionLabel) + '</span>',
+              '<div class="gallery-main' + (hasCredits ? ' can-zoom' : '') + '"' + (hasCredits ? ' role="button" tabindex="0" aria-label="Enlarge photo"' : '') + '>',
+                window.listingBadgesHTML(product, 'gallery-tag'),
                 mainImgMarkup,
+                creditMarkup,
                 '<div class="placeholder" style="display:' + (coverSrc ? 'none' : 'flex') + ';">Photo coming soon</div>',
               '</div>',
               thumbsHTML,
             '</div>',
 
             '<div class="detail-info">',
+              incomingLead,
               '<div class="info-brand">' + escapeHtml(product.brand) + '</div>',
               '<h1 class="info-name">' + escapeHtml(product.name) + '</h1>',
               '<div class="info-price">',
-                '<span class="now">' + fmtPrice(product.price) + '</span>',
-                (product.retailPrice ? '<span class="was">' + fmtPrice(product.retailPrice) + '</span>' : ''),
+                '<span class="now">' + window.fmtPrice(product.price) + '</span>',
+                (product.retailPrice ? '<span class="was">' + window.fmtPrice(product.retailPrice) + '</span>' : ''),
               '</div>',
               (savings > 0 ? '<p class="info-savings">You save ' + savings + '% off retail</p>' : '<div style="margin-bottom:24px;"></div>'),
+              window.readyPickupHTML(product, 'ready-note'),
               availabilityNote,
               '<p class="info-desc">' + escapeHtml(product.description) + '</p>',
 
@@ -645,13 +806,15 @@
 
               '<div class="info-ctas">',
                 ctaButton,
-                '<a href="mailto:hello@lofttheoryoc.com?subject=Question about ' + encodeURIComponent(product.name) + '" class="btn btn-secondary">Ask a question</a>',
+                secondaryButton,
               '</div>',
+              reserveFineprint,
               '<p class="info-fineprint"><strong>What does &ldquo;' + escapeHtml(conditionLabel.toLowerCase()) + '&rdquo; mean?</strong> ' + escapeHtml(conditionBlurb) + '</p>',
             '</div>',
           '</div>',
         '</div>',
-      '</section>'
+      '</section>',
+      lightboxHTML
     ].join('');
   }
 
@@ -701,14 +864,64 @@
   /* ----- Wire thumbnail clicks ----- */
   var mainImg = document.getElementById('main-img');
   var thumbs = document.querySelectorAll('.thumb');
+
+  function paintCredit(src) {
+    var text = photoCreditText(product, src);
+    ['photo-credit', 'lightbox-credit'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.hidden = !text;
+    });
+  }
+
   thumbs.forEach(function(thumb) {
     thumb.addEventListener('click', function() {
       var src = thumb.getAttribute('data-photo');
       if (!src || !mainImg) return;
       mainImg.src = src;
+      var lightboxImg = document.getElementById('lightbox-img');
+      if (lightboxImg) lightboxImg.src = src;
+      paintCredit(src);
       thumbs.forEach(function(t) { t.setAttribute('aria-current', t === thumb ? 'true' : 'false'); });
     });
   });
+
+  var lightbox = document.getElementById('photo-lightbox');
+  var galleryMain = document.querySelector('.detail .gallery-main');
+  if (lightbox && galleryMain && mainImg) {
+    function openLightbox() {
+      var src = mainImg.getAttribute('src') || '';
+      var lightboxImg = document.getElementById('lightbox-img');
+      if (!src || !lightboxImg) return;
+      lightboxImg.src = src;
+      paintCredit(src);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var closeBtn = lightbox.querySelector('.photo-lightbox-close');
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      galleryMain.focus();
+    }
+    galleryMain.addEventListener('click', openLightbox);
+    galleryMain.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+    lightbox.querySelector('.photo-lightbox-backdrop').addEventListener('click', closeLightbox);
+    lightbox.querySelector('.photo-lightbox-close').addEventListener('click', function(e) {
+      e.stopPropagation();
+      closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  }
 })();
 </script>
 

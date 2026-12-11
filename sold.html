@@ -242,6 +242,7 @@
     position: absolute;
     top: 14px;
     left: 14px;
+    z-index: 2;
     background: var(--ink);
     color: var(--cream);
     font-size: 10px;
@@ -255,6 +256,7 @@
     position: absolute;
     top: 14px;
     right: 14px;
+    z-index: 2;
     background: rgba(250, 247, 242, 0.95);
     color: var(--ink-soft);
     font-size: 11px;
@@ -285,9 +287,11 @@
     object-position: left center;
     display: block;
   }
-  .product-meta .meta-dims {
+  .product-meta .meta-dims,
+  .product-meta .meta-condition {
     line-height: 1.4;
   }
+  .product-meta .meta-condition { color: var(--ink); }
   .product-price {
     display: flex;
     gap: 10px;
@@ -475,6 +479,7 @@
 <script src="products.js"></script>
 <script src="photo-utils.js"></script>
 <script src="brand-logos.js"></script>
+<script src="listing-ui.js"></script>
 <script src="chat-widget.js" defer></script>
 <script src="popup.js" defer></script>
 <script>
@@ -483,7 +488,6 @@
   var pills = document.querySelectorAll('.filter-pill');
   var countEl = document.getElementById('filter-count');
 
-  function fmtPrice(n) { return '$' + n.toLocaleString('en-US'); }
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function(c) {
       return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
@@ -506,6 +510,7 @@
 
   function cardHTML(p) {
     var photoSrc = window.coverPhotoSrc(p);
+    var conditionLabel = window.conditionLabel(p.condition);
     var imgMarkup = photoSrc
       ? '<img src="' + escapeHtml(photoSrc) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
       : '';
@@ -528,14 +533,18 @@
               : '<span>' + escapeHtml(p.brand) + '</span>';
             var hasDims = p.dimensions && p.dimensions !== 'Measurements available on request';
             var dimsPart = hasDims ? '<div class="meta-dims">' + escapeHtml(p.dimensions) + '</div>' : '';
+            var conditionPart = conditionLabel
+              ? '<div class="meta-condition">Condition · ' + escapeHtml(conditionLabel) + '</div>'
+              : '';
             return '<div class="product-meta">' +
                      '<div class="meta-brand">' + brandPart + '</div>' +
                      dimsPart +
+                     conditionPart +
                    '</div>';
           })(),
           '<div class="product-price">',
-            '<span class="price-now">' + fmtPrice(p.price) + '</span>',
-            (p.retailPrice ? '<span class="price-was">' + fmtPrice(p.retailPrice) + '</span>' : ''),
+            '<span class="price-now">' + window.fmtPrice(p.price) + '</span>',
+            (p.retailPrice ? '<span class="price-was">' + window.fmtPrice(p.retailPrice) + '</span>' : ''),
           '</div>',
         '</a>',
         '<a href="shop.html?cat=' + escapeHtml(p.category) + '" class="product-cta">See similar →</a>',
