@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-10 from MJ Flips · Website tab (78 listings — 15 live, 63 sold)
+   Last sync: 2026-12-10 from Lounge Theory (New) P&L 2026 (78 listings — 15 live, 63 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
