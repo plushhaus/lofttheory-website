@@ -191,6 +191,73 @@
   .thumb img { width: 100%; height: 100%; object-fit: cover; }
   .thumb:hover { opacity: 1; }
   .thumb[aria-current="true"] { border-color: var(--ink); opacity: 1; }
+  .photo-credit {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 2;
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 2px;
+    background: rgba(250, 247, 242, 0.9);
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  .photo-credit[hidden] { display: none; }
+  .gallery-main.can-zoom { cursor: zoom-in; }
+  .photo-lightbox[hidden] { display: none !important; }
+  .photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .photo-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(42, 38, 34, 0.72);
+    cursor: pointer;
+  }
+  .photo-lightbox-panel {
+    position: relative;
+    z-index: 1;
+    max-width: min(960px, 100%);
+    max-height: calc(100vh - 48px);
+    background: var(--cream-deep);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .photo-lightbox-panel img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(960px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .photo-lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(250, 247, 242, 0.92);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .photo-lightbox-close:hover { background: var(--cream); }
 
   /* Info */
   .detail-info { padding-top: 8px; }
@@ -560,6 +627,14 @@
     return new URLSearchParams(window.location.search).get(name);
   }
 
+  function photoCreditText(product, src) {
+    var credits = product && product.photoCredit;
+    if (!credits || typeof credits !== 'object') return '';
+    var name = String(src || '').split('/').pop();
+    var text = credits[name];
+    return typeof text === 'string' ? text.trim() : '';
+  }
+
   function notFoundHTML() {
     return [
       '<section class="not-found">',
@@ -616,9 +691,24 @@
     var incoming = window.isIncoming(product);
 
     var coverSrc = photos[0] ? escapeHtml(photos[0]) : '';
+    var hasCredits = !!(product.photoCredit && typeof product.photoCredit === 'object');
+    var coverCredit = hasCredits && photos[0] ? photoCreditText(product, photos[0]) : '';
     var mainImgMarkup = coverSrc
       ? '<img id="main-img" src="' + coverSrc + '" alt="' + escapeHtml(product.name) + '" onerror="var ph=this.parentNode&&this.parentNode.querySelector(\'.placeholder\');if(ph)ph.style.display=\'flex\';this.style.display=\'none\';">'
       : '';
+    var creditMarkup = hasCredits
+      ? '<p class="photo-credit" id="photo-credit"' + (coverCredit ? '' : ' hidden') + '>' + escapeHtml(coverCredit) + '</p>'
+      : '';
+    var lightboxHTML = hasCredits ? [
+      '<div class="photo-lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo">',
+        '<button type="button" class="photo-lightbox-backdrop" aria-label="Close photo"></button>',
+        '<div class="photo-lightbox-panel">',
+          '<button type="button" class="photo-lightbox-close" aria-label="Close">&times;</button>',
+          '<img id="lightbox-img" alt="' + escapeHtml(product.name) + '" src="' + coverSrc + '">',
+          '<p class="photo-credit" id="lightbox-credit"' + (coverCredit ? '' : ' hidden') + '>' + escapeHtml(coverCredit) + '</p>',
+        '</div>',
+      '</div>'
+    ].join('') : '';
 
     var thumbsHTML = '';
     if (photos.length > 1) {
@@ -669,9 +759,10 @@
         '<div class="container">',
           '<div class="detail-grid">',
             '<div class="gallery">',
-              '<div class="gallery-main">',
+              '<div class="gallery-main' + (hasCredits ? ' can-zoom' : '') + '"' + (hasCredits ? ' role="button" tabindex="0" aria-label="Enlarge photo"' : '') + '>',
                 window.listingBadgesHTML(product, 'gallery-tag'),
                 mainImgMarkup,
+                creditMarkup,
                 '<div class="placeholder" style="display:' + (coverSrc ? 'none' : 'flex') + ';">Photo coming soon</div>',
               '</div>',
               thumbsHTML,
@@ -722,7 +813,8 @@
             '</div>',
           '</div>',
         '</div>',
-      '</section>'
+      '</section>',
+      lightboxHTML
     ].join('');
   }
 
@@ -772,14 +864,64 @@
   /* ----- Wire thumbnail clicks ----- */
   var mainImg = document.getElementById('main-img');
   var thumbs = document.querySelectorAll('.thumb');
+
+  function paintCredit(src) {
+    var text = photoCreditText(product, src);
+    ['photo-credit', 'lightbox-credit'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.hidden = !text;
+    });
+  }
+
   thumbs.forEach(function(thumb) {
     thumb.addEventListener('click', function() {
       var src = thumb.getAttribute('data-photo');
       if (!src || !mainImg) return;
       mainImg.src = src;
+      var lightboxImg = document.getElementById('lightbox-img');
+      if (lightboxImg) lightboxImg.src = src;
+      paintCredit(src);
       thumbs.forEach(function(t) { t.setAttribute('aria-current', t === thumb ? 'true' : 'false'); });
     });
   });
+
+  var lightbox = document.getElementById('photo-lightbox');
+  var galleryMain = document.querySelector('.detail .gallery-main');
+  if (lightbox && galleryMain && mainImg) {
+    function openLightbox() {
+      var src = mainImg.getAttribute('src') || '';
+      var lightboxImg = document.getElementById('lightbox-img');
+      if (!src || !lightboxImg) return;
+      lightboxImg.src = src;
+      paintCredit(src);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var closeBtn = lightbox.querySelector('.photo-lightbox-close');
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      galleryMain.focus();
+    }
+    galleryMain.addEventListener('click', openLightbox);
+    galleryMain.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+    lightbox.querySelector('.photo-lightbox-backdrop').addEventListener('click', closeLightbox);
+    lightbox.querySelector('.photo-lightbox-close').addEventListener('click', function(e) {
+      e.stopPropagation();
+      closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  }
 })();
 </script>
 
