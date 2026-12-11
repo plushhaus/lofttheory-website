@@ -1716,7 +1716,7 @@ window.PRODUCTS = [
       "photos/article-ceni-88-corner-sectional-buckler-ivory/07.jpg",
       "photos/article-ceni-88-corner-sectional-buckler-ivory/08.jpg"
     ],
-    featured: true,
+    featured: false,
     available: true
   },
 
@@ -1779,7 +1779,7 @@ window.PRODUCTS = [
     category: "dining",
     condition: "open-box-no-box",
     color: "Stained Walnut",
-    price: 804,
+    price: 500,
     retailPrice: 1340,
     dimensions: "Each stool: 21\"W x 20.5\"D x 34.4\"H (seat depth 15.75\")",
     description: "Pair of Japanese/Danish-inspired counter stools with a solid ash frame in walnut stain, visible joinery and a contoured seat and backrest. Brand new, open box, at a big discount off retail.",
@@ -1804,7 +1804,7 @@ window.PRODUCTS = [
     brand: "Castlery",
     category: "bedroom",
     condition: "open-box-no-box",
-    color: "",
+    color: "Acacia",
     price: 420,
     retailPrice: 718,
     dimensions: "22\"W x 17.7\"D x 21.6\"H (each)",
@@ -1846,7 +1846,7 @@ window.PRODUCTS = [
       "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/07.jpg",
       "photos/castlery-jonathan-u-shape-chaise-sectional-warm-taupe/08.jpg"
     ],
-    featured: false,
+    featured: true,
     available: true
   },
 
@@ -1938,7 +1938,7 @@ window.PRODUCTS = [
     price: 2250,
     retailPrice: 5794,
     dimensions: "Each wedge: 49.2\"W x 39.4\"D x 29.9\"H (x4); each armless: 34.6\"W x 38.6\"D x 29.9\"H (x2)",
-    description: "The full 6-piece Castlery Marlow set in White Quartz performance boucle with channel-tufted backs and White Wash bases: 4 wedges and 2 armless pieces to arrange as a wide curve, U or rounded sectional. New, sold together as one set at a big discount off retail.",
+    description: "The full 6-piece Castlery Marlow set in White Quartz performance boucle with channel-tufted backs and White Wash bases: 4 wedges and 2 armless pieces to arrange as a wide curve, U or rounded sectional. Sold together as one set at a big discount off retail.",
     retailerUrl: "https://www.castlery.com/us/products/marlow-performance-boucle-wedge-sofa?material=performance_white_quartz_boucle_new&leg_color=white_wash",
     photos: [
       "photos/castlery-marlow-boucle-6pc-modular-white-quartz/01.jpg",
@@ -1994,20 +1994,20 @@ window.PRODUCTS = [
     price: 389,
     retailPrice: 649,
     dimensions: "48\"W x 14\"D x 30\"H",
-    description: "Article's Torme console in white oak with soft curves, a slim top and an open lower shelf, sized for an entryway or behind a sofa. Brand new, open box, at a big discount off retail. Manufacturer photos shown.",
+    description: "Article's Torme console in white oak with soft curves, a slim top and an open lower shelf, sized for an entryway or behind a sofa. Brand new, open box, at a big discount off retail.",
     retailerUrl: "https://www.article.com/product/torme-48-console-white-oak",
     photos: [
       "photos/article-torme-48-console-white-oak/01.jpg",
       "photos/article-torme-48-console-white-oak/02.jpg",
-      "photos/article-torme-48-console-white-oak/03.jpg"
+      "photos/article-torme-48-console-white-oak/03.jpg",
+      "photos/article-torme-48-console-white-oak/04.jpg",
+      "photos/article-torme-48-console-white-oak/05.jpg",
+      "photos/article-torme-48-console-white-oak/06.jpg",
+      "photos/article-torme-48-console-white-oak/07.jpg",
+      "photos/article-torme-48-console-white-oak/08.jpg"
     ],
     featured: false,
-    available: true,
-    photoCredit: {
-      "01.jpg": "Manufacturer photo",
-      "02.jpg": "Manufacturer photo",
-      "03.jpg": "Manufacturer photo"
-    }
+    available: true
   },
 
   {
@@ -2020,22 +2020,20 @@ window.PRODUCTS = [
     price: 300,
     retailPrice: 649,
     dimensions: "Large: 24.75\"W x 15.75\"D x 18.25\"H; small: 17.75\"W x 13\"D x 15.75\"H",
-    description: "Article's Isla nesting side tables: two natural oak bases with real travertine tops that tuck together or split apart. Brand new, open box, at a big discount off retail. Manufacturer photos shown.",
+    description: "Article's Isla nesting side tables: two natural oak bases with real travertine tops that tuck together or split apart. Brand new, open box, at a big discount off retail.",
     retailerUrl: "https://www.article.com/product/31302/isla-25-travertine-nesting-side-tables-natural-oak",
     photos: [
       "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/01.jpg",
       "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/02.jpg",
       "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/03.jpg",
-      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/04.jpg"
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/04.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/05.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/06.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/07.jpg",
+      "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/08.jpg"
     ],
     featured: false,
-    available: true,
-    photoCredit: {
-      "01.jpg": "Manufacturer photo",
-      "02.jpg": "Manufacturer photo",
-      "03.jpg": "Manufacturer photo",
-      "04.jpg": "Manufacturer photo"
-    }
+    available: true
   }
 
 ];
