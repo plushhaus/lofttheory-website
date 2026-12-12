@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-10 from Lounge Theory (New) P&L 2026 (78 listings — 15 live, 63 sold)
+   Last sync: 2026-12-11 from Lounge Theory (New) P&L 2026 (80 listings — 17 live, 63 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -2031,6 +2031,58 @@ window.PRODUCTS = [
       "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/06.jpg",
       "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/07.jpg",
       "photos/article-isla-25-travertine-nesting-side-tables-natural-oak/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "castlery-dawson-leather-chaise-sectional-ottoman-cocoa",
+    name: "Castlery Dawson Leather Chaise Sectional (Right-Facing) + Large Ottoman (set) - Cocoa",
+    brand: "Castlery",
+    category: "living-room",
+    condition: "like-new",
+    color: "Cocoa",
+    price: 3800,
+    retailPrice: 7245,
+    dimensions: "Sectional 126.4\"W x 81.5\"D x 31.9\"H; Large Ottoman 44.9\"W x 36.6\"D x 17.7\"H",
+    description: "Castlery Dawson right-facing chaise sectional in Cocoa top-grain leather with feather-filled cushions, plus the matching Dawson Large Ottoman. Sold together as a 2-piece set. Like new, used less than 30 days, at a big discount off retail.",
+    retailerUrl: "https://www.castlery.com/us/products/dawson-leather-chaise-sectional-sofa",
+    photos: [
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/01.jpg",
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/02.jpg",
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/03.jpg",
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/04.jpg",
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/05.jpg",
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/06.jpg",
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/07.jpg",
+      "photos/castlery-dawson-leather-chaise-sectional-ottoman-cocoa/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory",
+    name: "Castlery Hamilton Leather Loveseat + Storage Ottoman (set) - Marche Ivory",
+    brand: "Castlery",
+    category: "living-room",
+    condition: "like-new",
+    color: "Marche Ivory",
+    price: 1700,
+    retailPrice: 3148,
+    dimensions: "Loveseat 70.9\"W x 39.4\"D x 32.3\"H; Storage Ottoman 35.8\"W x 28\"D x 16.5\"H",
+    description: "Castlery Hamilton loveseat in Marche Ivory top-grain leather with deep seats, plus the matching Hamilton Storage Ottoman. Sold together as a 2-piece set. Like new, used less than 30 days, at a big discount off retail.",
+    retailerUrl: "https://www.castlery.com/us/products/hamilton-leather-loveseat-with-storage-ottoman",
+    photos: [
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/01.jpg",
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/02.jpg",
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/03.jpg",
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/04.jpg",
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/05.jpg",
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/06.jpg",
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/07.jpg",
+      "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/08.jpg"
     ],
     featured: false,
     available: true
