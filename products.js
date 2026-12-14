@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-11 from Lounge Theory (New) P&L 2026 (80 listings — 17 live, 63 sold)
+   Last sync: 2026-12-13 from Lounge Theory (New) P&L 2026 (81 listings — 18 live, 63 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -2083,6 +2083,31 @@ window.PRODUCTS = [
       "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/06.jpg",
       "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/07.jpg",
       "photos/castlery-hamilton-leather-loveseat-storage-ottoman-marche-ivory/08.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "article-munk-velvet-dining-chair-pair-hale-fir-green",
+    name: "Article Munk Velvet Dining Chairs (Set of 2) - Smoked Oak & Hale Fir Green",
+    brand: "Article",
+    category: "dining",
+    condition: "open-box-no-box",
+    color: "Hale Fir Green / Smoked Oak",
+    price: 350,
+    retailPrice: 598,
+    dimensions: "Each chair: 22.5\"W x 22\"D x 31\"H; seat height 20\", seat depth 17.25\" (set of 2)",
+    description: "Pair of Article Munk dining chairs in Hale Fir Green performance velvet on smoked oak frames, with round cushioned seats and curved backs. Sold together as a set of 2. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/31370/munk-velvet-dining-chair-smoked-oak-and-hale-fir-green",
+    photos: [
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/01.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/02.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/03.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/04.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/05.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/06.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/07.jpg"
     ],
     featured: false,
     available: true
