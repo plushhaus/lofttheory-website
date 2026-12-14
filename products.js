@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-13 from Lounge Theory (New) P&L 2026 (81 listings — 18 live, 63 sold)
+   Last sync: 2026-12-13 from Lounge Theory (New) P&L 2026 (82 listings — 19 live, 63 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -2111,6 +2111,32 @@ window.PRODUCTS = [
     ],
     featured: false,
     available: true
+  },
+
+  {
+    id: "castlery-vincent-59-dining-table-walnut",
+    name: "Castlery Vincent 59\" Dining Table - Walnut",
+    brand: "Castlery",
+    category: "dining",
+    condition: "open-box-with-box",
+    color: "Walnut",
+    price: 600,
+    retailPrice: 1099,
+    dimensions: "59\"W x 31.4\"D x 29.5\"H",
+    description: "Castlery Vincent dining table in solid American walnut, 59 inches long, with a clear lacquer finish, soft rounded edges and tapered legs; seats 4. Brand new, still in its original box, at a big discount off retail. Manufacturer photos shown.",
+    retailerUrl: "https://www.castlery.com/us/products/vincent-dining-table-walnut",
+    photos: [
+      "photos/castlery-vincent-59-dining-table-walnut/01.jpg",
+      "photos/castlery-vincent-59-dining-table-walnut/02.jpg",
+      "photos/castlery-vincent-59-dining-table-walnut/03.jpg"
+    ],
+    featured: false,
+    available: true,
+    photoCredit: {
+      "01.jpg": "Manufacturer photo",
+      "02.jpg": "Manufacturer photo",
+      "03.jpg": "Manufacturer photo"
+    }
   }
 
 ];
