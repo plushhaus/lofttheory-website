@@ -1602,8 +1602,7 @@
                      '</div>';
             })(),
             '<div class="product-price">',
-              '<span class="price-now">' + window.fmtPrice(p.price) + '</span>',
-              (p.retailPrice ? '<span class="price-was">' + window.fmtPrice(p.retailPrice) + '</span>' : ''),
+              window.priceBlockHTML(p),
             '</div>',
           '</a>',
           cta,

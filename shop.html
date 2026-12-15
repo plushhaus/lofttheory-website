@@ -520,8 +520,7 @@
                    '</div>';
           })(),
           '<div class="product-price">',
-            '<span class="price-now">' + window.fmtPrice(p.price) + '</span>',
-            (p.retailPrice ? '<span class="price-was">' + window.fmtPrice(p.retailPrice) + '</span>' : ''),
+            window.priceBlockHTML(p),
           '</div>',
         '</a>',
         cta,
@@ -535,7 +534,7 @@
     });
     items.sort(function(a, b) {
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
-      return a.price - b.price;
+      return window.effectivePrice(a) - window.effectivePrice(b);
     });
 
     if (items.length === 0) {

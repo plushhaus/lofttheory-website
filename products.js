@@ -7,7 +7,13 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-11 from Lounge Theory (New) P&L 2026 (80 listings — 17 live, 63 sold)
+   SYNC CAVEAT: salePrice and window.SALE are manual. "sync inventory"
+   regenerates this file and will drop them unless the sync is taught to
+   preserve salePrice. Do not run a sync during Year-End Clearance
+   (2026-12-18 through 2027-01-03, America/Los_Angeles). If a sync does
+   run, re-add window.SALE and every salePrice afterward.
+
+   Last sync: 2026-12-15 from Lounge Theory (New) P&L 2026 (80 listings — 16 live, 64 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -28,6 +34,14 @@
      price        — current asking price, number (no $ sign, no commas).
                     The site always displays prices as whole dollars — $420,
                     never $420.00. Cents in the number are rounded off.
+     salePrice    — optional whole-dollar clearance price. Must be a number
+                    less than price. While window.SALE is active (inclusive,
+                    America/Los_Angeles) — or when the page is opened with
+                    ?sale=1 — the site shows salePrice as the main price and
+                    strikes through price. Omit the field when the piece is
+                    not on clearance. Sold items never display it.
+                    SYNC CAVEAT: the inventory sync overwrites this file and
+                    does not preserve salePrice. See the note at the top.
      retailPrice  — original retail price (for the strikethrough), number
      dimensions   — short string, e.g. "84\"W × 38\"D × 33\"H"
                     Use "Measurements available on request" if you don't have them yet.
@@ -57,6 +71,9 @@
                     are ours; listings without it stay unchanged.
 
    ========================================================================= */
+
+/* Manual — a sync will drop this. Inclusive, America/Los_Angeles. */
+window.SALE = { label: "Year-End Clearance", startsOn: "2026-12-18", endsOn: "2027-01-03" }; // inclusive, America/Los_Angeles
 
 window.PRODUCTS = [
 
@@ -1649,7 +1666,8 @@ window.PRODUCTS = [
     category: "living-room",
     condition: "open-box-no-box",
     color: "Crave Lava Rock",
-    price: 1850,
+    price: 2000,
+    salePrice: 1800,
     retailPrice: 6295,
     dimensions: "133\"W x 133\"D x 34\"H",
     description: "Big, cozy statement sectional in moody Crave Lava Rock fabric with deep seats, wide armrests, pillowed backs and a wood base - seats 4+ comfortably. Brand new, open box, at a big discount off retail.",
@@ -1676,6 +1694,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Royale Peacock",
     price: 1000,
+    salePrice: 900,
     retailPrice: 2753,
     dimensions: "83\"W x 42\"D x 32\"H",
     description: "One of Joybird's best-selling sofas in rich peacock-teal velvet: ultra-deep seats, low shelter arms, pillowed backs and solid wood legs. Brand new, open box, at a big discount off retail.",
@@ -1702,6 +1721,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Buckler Ivory",
     price: 1000,
+    salePrice: 900,
     retailPrice: 1799,
     dimensions: "88\"W x 88\"D x 31\"H",
     description: "Article's Ceni corner sectional in soft Buckler Ivory with plush seat and back cushions, sleek track arms and a solid wood base with slanted legs. Brand new, open box, at a big discount off retail.",
@@ -1728,6 +1748,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Hestia Caramel",
     price: 720,
+    salePrice: 645,
     retailPrice: 1199,
     dimensions: "77\"W x 38.5\"D x 34.5\"H",
     description: "A cozier, rounded take on Scandinavian style in warm Hestia Caramel, with plush loose cushions and a stain-repellent performance fabric. Brand new, open box, at a big discount off retail.",
@@ -1769,7 +1790,8 @@ window.PRODUCTS = [
       "photos/article-baarlo-46-coffee-table-oak/08.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-12-13"
   },
 
   {
@@ -1780,6 +1802,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Stained Walnut",
     price: 500,
+    salePrice: 450,
     retailPrice: 1340,
     dimensions: "Each stool: 21\"W x 20.5\"D x 34.4\"H (seat depth 15.75\")",
     description: "Pair of Japanese/Danish-inspired counter stools with a solid ash frame in walnut stain, visible joinery and a contoured seat and backrest. Brand new, open box, at a big discount off retail.",
@@ -1832,6 +1855,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Warm Taupe",
     price: 3800,
+    salePrice: 3420,
     retailPrice: 6995,
     dimensions: "148\"W x 118.9\"D x 27.6\"H overall (5 pieces: left arm, 2 armless, corner, right chaise)",
     description: "Castlery Jonathan U-shape chaise sectional in Warm Taupe top-grain leather: five modular pieces (left arm, two armless, corner and right-facing chaise) on a low-profile frame. Brand new, open box, at a big discount off retail.",
@@ -1858,6 +1882,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Stone Gray",
     price: 950,
+    salePrice: 855,
     retailPrice: 1599,
     dimensions: "88\"W x 38.5\"D x 34.5\"H (bed sleeping area 78.5\"W x 62\"D)",
     description: "Article's Sven tufted sofa in Stone Gray with a pull-out bed, tufted seat, bolster pillows and clean track arms. Brand new, open box, at a big discount off retail.",
@@ -1884,6 +1909,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Ratine Vine Green",
     price: 350,
+    salePrice: 315,
     retailPrice: 699,
     dimensions: "40\"W x 36.5\"D x 32\"H (seat height 19.5\")",
     description: "Article's Olsen lounge chair in Ratine Vine Green: an oversized, deep seat with plush loose back cushions on slim black metal legs. Brand new, open box, at a big discount off retail.",
@@ -1910,6 +1936,7 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Acacia, muted honey tone",
     price: 450,
+    salePrice: 405,
     retailPrice: 699,
     dimensions: "59\"W x 31.4\"D x 29.5\"H",
     description: "Castlery Seb dining table in solid acacia with a muted honey tone, wire-brushed finish and tapered legs; seats 4. Brand new, open box, at a big discount off retail.",
@@ -1936,6 +1963,7 @@ window.PRODUCTS = [
     condition: "open-box-with-box",
     color: "White Quartz Boucle / White Wash",
     price: 2250,
+    salePrice: 2025,
     retailPrice: 5794,
     dimensions: "Each wedge: 49.2\"W x 39.4\"D x 29.9\"H (x4); each armless: 34.6\"W x 38.6\"D x 29.9\"H (x2)",
     description: "The full 6-piece Castlery Marlow set in White Quartz performance boucle with channel-tufted backs and White Wash bases: 4 wedges and 2 armless pieces to arrange as a wide curve, U or rounded sectional. Sold together as one set at a big discount off retail.",
@@ -1962,6 +1990,7 @@ window.PRODUCTS = [
     condition: "open-box-with-box",
     color: "Walnut",
     price: 400,
+    salePrice: 360,
     retailPrice: 699,
     dimensions: "48\"W (extends to 67.75\"W) x 48\"D x 30\"H",
     description: "Article's Heidi round dining table in walnut that extends from 48\" to 67.75\" with a leaf, on solid tapered legs. Still in its original box. Manufacturer photos shown.",
@@ -2044,6 +2073,7 @@ window.PRODUCTS = [
     condition: "like-new",
     color: "Cocoa",
     price: 3800,
+    salePrice: 3420,
     retailPrice: 7245,
     dimensions: "Sectional 126.4\"W x 81.5\"D x 31.9\"H; Large Ottoman 44.9\"W x 36.6\"D x 17.7\"H",
     description: "Castlery Dawson right-facing chaise sectional in Cocoa top-grain leather with feather-filled cushions, plus the matching Dawson Large Ottoman. Sold together as a 2-piece set. Like new, used less than 30 days, at a big discount off retail.",

@@ -678,7 +678,7 @@
         '<p class="product-meta-row">' + brandMarkup(p.brand) + '</p>',
         conditionLine,
         window.readyPickupHTML(p, 'meta-ready'),
-        '<p class="price">' + window.fmtPrice(p.price) + (p.retailPrice ? '<span class="was">' + window.fmtPrice(p.retailPrice) + '</span>' : '') + '</p>',
+        '<p class="price">' + window.priceBlockHTML(p, { wrapNow: false, wasClass: 'was' }) + '</p>',
       '</a>'
     ].join('');
   }
@@ -687,7 +687,7 @@
     var photos = window.galleryPhotoSrcs(product);
     var conditionLabel = window.conditionLabel(product.condition);
     var conditionBlurb = CONDITION_BLURB[product.condition] || '';
-    var savings = product.retailPrice ? Math.round((1 - product.price / product.retailPrice) * 100) : 0;
+    var savings = product.retailPrice ? Math.round((1 - window.effectivePrice(product) / product.retailPrice) * 100) : 0;
     var incoming = window.isIncoming(product);
 
     var coverSrc = photos[0] ? escapeHtml(photos[0]) : '';
@@ -773,9 +773,9 @@
               '<div class="info-brand">' + escapeHtml(product.brand) + '</div>',
               '<h1 class="info-name">' + escapeHtml(product.name) + '</h1>',
               '<div class="info-price">',
-                '<span class="now">' + window.fmtPrice(product.price) + '</span>',
-                (product.retailPrice ? '<span class="was">' + window.fmtPrice(product.retailPrice) + '</span>' : ''),
+                window.priceBlockHTML(product, { nowClass: 'now', wasClass: 'was' }),
               '</div>',
+              window.saleNoteHTML(product),
               (savings > 0 ? '<p class="info-savings">You save ' + savings + '% off retail</p>' : '<div style="margin-bottom:24px;"></div>'),
               window.readyPickupHTML(product, 'ready-note'),
               availabilityNote,
