@@ -13,7 +13,7 @@
    (2026-12-18 through 2027-01-03, America/Los_Angeles). If a sync does
    run, re-add window.SALE and every salePrice afterward.
 
-   Last sync: 2026-12-15 from Lounge Theory (New) P&L 2026 (80 listings — 16 live, 64 sold)
+   Last sync: 2026-12-16 from Lounge Theory (New) P&L 2026 (82 listings — 17 live, 65 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -1748,7 +1748,6 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Hestia Caramel",
     price: 720,
-    salePrice: 645,
     retailPrice: 1199,
     dimensions: "77\"W x 38.5\"D x 34.5\"H",
     description: "A cozier, rounded take on Scandinavian style in warm Hestia Caramel, with plush loose cushions and a stain-repellent performance fabric. Brand new, open box, at a big discount off retail.",
@@ -1764,7 +1763,8 @@ window.PRODUCTS = [
       "photos/article-nora-77-sofa-hestia-caramel/08.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-12-16"
   },
 
   {
@@ -2116,6 +2116,57 @@ window.PRODUCTS = [
     ],
     featured: false,
     available: true
+  },
+
+  {
+    id: "article-munk-velvet-dining-chair-pair-hale-fir-green",
+    name: "Article Munk Velvet Dining Chairs (Set of 2) - Smoked Oak & Hale Fir Green",
+    brand: "Article",
+    category: "dining",
+    condition: "open-box-no-box",
+    color: "Hale Fir Green / Smoked Oak",
+    price: 350,
+    retailPrice: 598,
+    dimensions: "Each chair: 22.5\"W x 22\"D x 31\"H; seat height 20\", seat depth 17.25\" (set of 2)",
+    description: "Pair of Article Munk dining chairs in Hale Fir Green performance velvet on smoked oak frames, with round cushioned seats and curved backs. Sold together as a set of 2. Brand new, open box, at a big discount off retail.",
+    retailerUrl: "https://www.article.com/product/31370/munk-velvet-dining-chair-smoked-oak-and-hale-fir-green",
+    photos: [
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/01.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/02.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/03.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/04.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/05.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/06.jpg",
+      "photos/article-munk-velvet-dining-chair-pair-hale-fir-green/07.jpg"
+    ],
+    featured: false,
+    available: true
+  },
+
+  {
+    id: "castlery-vincent-59-dining-table-walnut",
+    name: "Castlery Vincent 59\" Dining Table - Walnut",
+    brand: "Castlery",
+    category: "dining",
+    condition: "open-box-with-box",
+    color: "Walnut",
+    price: 600,
+    retailPrice: 1099,
+    dimensions: "59\"W x 31.4\"D x 29.5\"H",
+    description: "Castlery Vincent dining table in solid American walnut, 59 inches long, with a clear lacquer finish, soft rounded edges and tapered legs; seats 4. Brand new, still in its original box, at a big discount off retail. Manufacturer photos shown.",
+    retailerUrl: "https://www.castlery.com/us/products/vincent-dining-table-walnut",
+    photos: [
+      "photos/castlery-vincent-59-dining-table-walnut/01.jpg",
+      "photos/castlery-vincent-59-dining-table-walnut/02.jpg",
+      "photos/castlery-vincent-59-dining-table-walnut/03.jpg"
+    ],
+    featured: false,
+    available: true,
+    photoCredit: {
+      "01.jpg": "Manufacturer photo",
+      "02.jpg": "Manufacturer photo",
+      "03.jpg": "Manufacturer photo"
+    }
   }
 
 ];
