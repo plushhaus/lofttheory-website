@@ -7,7 +7,7 @@
    MJ Flips - Website Inventory sheet. Manual edits are fine, but they'll
    be overwritten on the next sync.
 
-   Last sync: 2026-12-13 from Lounge Theory (New) P&L 2026 (82 listings — 19 live, 63 sold)
+   Last sync: 2026-12-16 from Lounge Theory (New) P&L 2026 (82 listings — 18 live, 64 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -1743,7 +1743,8 @@ window.PRODUCTS = [
       "photos/article-nora-77-sofa-hestia-caramel/08.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-12-16"
   },
 
   {
