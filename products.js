@@ -13,7 +13,7 @@
    (2026-12-18 through 2027-01-03, America/Los_Angeles). If a sync does
    run, re-add window.SALE and every salePrice afterward.
 
-   Last sync: 2026-12-16 from Lounge Theory (New) P&L 2026 (82 listings — 17 live, 65 sold)
+   Last sync: 2026-12-18 from Lounge Theory (New) P&L 2026 (82 listings — 16 live, 66 sold)
 
    FIELD GUIDE:
      id           — short unique slug, lowercase, dashes-only. Used in URLs/anchors.
@@ -1882,7 +1882,6 @@ window.PRODUCTS = [
     condition: "open-box-no-box",
     color: "Stone Gray",
     price: 950,
-    salePrice: 855,
     retailPrice: 1599,
     dimensions: "88\"W x 38.5\"D x 34.5\"H (bed sleeping area 78.5\"W x 62\"D)",
     description: "Article's Sven tufted sofa in Stone Gray with a pull-out bed, tufted seat, bolster pillows and clean track arms. Brand new, open box, at a big discount off retail.",
@@ -1898,7 +1897,8 @@ window.PRODUCTS = [
       "photos/article-sven-88-tufted-sofa-bed-stone-gray/08.jpg"
     ],
     featured: false,
-    available: true
+    available: false,
+    soldDate: "2026-12-17"
   },
 
   {
